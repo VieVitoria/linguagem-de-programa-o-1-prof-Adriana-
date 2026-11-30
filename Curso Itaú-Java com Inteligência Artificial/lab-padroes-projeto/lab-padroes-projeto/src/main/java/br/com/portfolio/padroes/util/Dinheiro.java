@@ -1,0 +1,26 @@
+package br.com.portfolio.padroes.util;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Locale;
+
+/** Utilitário para criar e formatar valores monetários em R$. */
+public final class Dinheiro {
+
+    private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
+
+    private Dinheiro() {
+    }
+
+    public static BigDecimal de(String valor) {
+        return new BigDecimal(valor).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public static BigDecimal arredondar(BigDecimal valor) {
+        return valor.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public static String formatar(BigDecimal valor) {
+        return String.format(PT_BR, "R$ %,.2f", valor);
+    }
+}
